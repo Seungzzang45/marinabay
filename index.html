@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>마리나베이 F.C 연락처</title>
+    <style>
+        body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; background-color: #f4f7f6; margin: 0; padding: 15px; color: #333; }
+        
+        .header-container { display: flex; flex-direction: column; align-items: center; position: relative; margin-bottom: 20px; }
+        
+        /* ⚽ 팀 로고 스타일 */
+        .team-logo {
+            display: block;
+            margin: 10px auto 10px auto;
+            max-width: 120px;
+            height: auto;
+        }
+        
+        h2 { text-align: center; color: #01579B; margin: 0; font-size: 22px; padding-top: 5px; font-weight: 900; }
+        
+        .search-container { margin-bottom: 20px; width: 100%; }
+        #searchInput { width: 100%; padding: 12px; box-sizing: border-box; border: 2px solid #01579B; border-radius: 8px; font-size: 16px; outline: none; }
+        
+        .department { background: white; margin-bottom: 12px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); overflow: hidden; width: 100%; }
+        .dept-title { background: #01579B; color: white; padding: 15px; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .dept-title::after { content: '▼'; font-size: 14px; }
+        .dept-title.active::after { content: '▲'; }
+        
+        .member-list { list-style: none; padding: 0; margin: 0; display: none; }
+        .member-list.active { display: block; }
+        .member-item { padding: 12px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .member-item:last-child { border-bottom: none; }
+        
+        .member-info { display: flex; flex-direction: column; }
+        .member-name { font-size: 16px; font-weight: bold; margin-bottom: 4px; color: #222; }
+        .member-role { font-size: 13px; color: #666; }
+        
+        .call-btn { background-color: #0288D1; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-size: 14px; font-weight: bold; display: inline-block; }
+        .call-btn:active { background-color: #01579B; }
+        
+        .common-notice { background: #E1F5FE; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; color: #01579B; border: 1px solid #B3E5FC; width: 100%; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <img src="MA.png" alt="마리나베이 F.C 로고" class="team-logo">
+        <h2>⚽ 마리나베이 F.C 연락처</h2>
+    </div>
+    
+    <div class="common-notice">
+        <strong>[공지사항]</strong><br>
+        마리나베이 F.C 회원 비상연락망입니다.<br>
+        번호 변경 등 수정 사항이 있으면 운영진에게 알려주세요!
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="이름 또는 전화번호 검색..." onkeyup="filterContacts()">
+    </div>
+
+    <div id="contactDirectory"></div>
+
+    <script>
+        const clubData = [
+            {
+                deptName: "선수단 명단 (가나다순)",
+                prefix: "",
+                members: [
+                    { name: "고웅권", role: "", ext: "010-2754-5801" },
+                    { name: "곽보호", role: "", ext: "010-4716-2644" },
+                    { name: "김동녘", role: "", ext: "010-5588-0916" },
+                    { name: "김병준", role: "", ext: "010-3161-0582" },
+                    { name: "김성수", role: "", ext: "010-5706-3448" },
+                    { name: "김수민", role: "", ext: "010-6766-1539" },
+                    { name: "김영대", role: "", ext: "010-6364-2939" },
+                    { name: "김용욱", role: "", ext: "010-5143-1219" },
+                    { name: "김유섭", role: "", ext: "010-5354-2179" },
+                    { name: "김재형", role: "", ext: "010-2066-7388" },
+                    { name: "김준식", role: "", ext: "010-7159-8960" },
+                    { name: "김준환", role: "", ext: "010-3689-0036" },
+                    { name: "김현규", role: "", ext: "010-2591-6961" },
+                    { name: "김현주", role: "", ext: "010-4721-9819" },
+                    { name: "박광희", role: "", ext: "010-2275-7588" },
+                    { name: "박기봉", role: "", ext: "010-4745-0025" },
+                    { name: "박기천", role: "", ext: "010-4512-9200" },
+                    { name: "박병우", role: "", ext: "010-4769-1067" },
+                    { name: "박효철", role: "", ext: "010-9490-7592" },
+                    { name: "방준희", role: "", ext: "010-2741-7232" },
+                    { name: "배상오", role: "", ext: "010-2272-7721" },
+                    { name: "송상준", role: "", ext: "010-3069-5457" },
+                    { name: "송하윤", role: "", ext: "010-5635-3768" },
+                    { name: "신승우", role: "", ext: "010-6303-9763" },
+                    { name: "신호선", role: "", ext: "010-8730-8505" },
+                    { name: "신홍섭", role: "", ext: "010-8787-3136" },
+                    { name: "안대섭", role: "", ext: "010-5112-3498" },
+                    { name: "안춘일", role: "", ext: "010-8808-4084" },
+                    { name: "안태준", role: "", ext: "010-3326-8930" },
+                    { name: "유세운", role: "", ext: "010-4523-5763" },
+                    { name: "윤진혁", role: "", ext: "010-8426-9065" },
+                    { name: "이득희", role: "", ext: "010-5201-1540" },
+                    { name: "이상근", role: "", ext: "010-2308-5899" },
+                    { name: "이완희", role: "", ext: "010-2359-2912" },
+                    { name: "이인원", role: "", ext: "010-6769-1027" },
+                    { name: "이정문", role: "", ext: "010-9338-0246" },
+                    { name: "이진성", role: "", ext: "010-4158-3735" },
+                    { name: "이한얼", role: "", ext: "010-3095-9140" },
+                    { name: "임문현", role: "", ext: "010-5514-3987" },
+                    { name: "정광조", role: "", ext: "010-5300-5439" },
+                    { name: "정혁진", role: "", ext: "010-8731-3541" },
+                    { name: "주판수", role: "", ext: "010-3800-3229" },
+                    { name: "최진영", role: "", ext: "010-5527-4323" },
+                    { name: "허영준", role: "", ext: "010-8940-9656" },
+                    { name: "홍준수", role: "", ext: "010-5895-0046" },
+                    { name: "황세준", role: "", ext: "010-4168-8408" }
+                ]
+            }
+        ];
+
+        const directory = document.getElementById('contactDirectory');
+
+        function renderDirectory() {
+            directory.innerHTML = '';
+            clubData.forEach((dept, index) => {
+                const deptDiv = document.createElement('div');
+                deptDiv.className = 'department';
+                
+                const deptTitle = document.createElement('div');
+                deptTitle.className = 'dept-title active'; 
+                deptTitle.innerText = dept.deptName;
+                deptTitle.onclick = () => toggleDept(index);
+                
+                const memberList = document.createElement('ul');
+                memberList.className = 'member-list active'; 
+                memberList.id = `dept-list-${index}`;
+                
+                dept.members.forEach(member => {
+                    const fullPhone = dept.prefix + member.ext;
+                    const li = document.createElement('li');
+                    li.className = 'member-item';
+                    li.innerHTML = `
+                        <div class="member-info">
+                            <span class="member-name">${member.name}</span>
+                            <span class="member-role">${member.role ? `${member.role} | ` : ""}${member.ext}</span>
+                        </div>
+                        <a href="tel:${fullPhone.replace(/-/g, '')}" class="call-btn">통화</a>
+                    `;
+                    memberList.appendChild(li);
+                });
+
+                deptDiv.appendChild(deptTitle);
+                deptDiv.appendChild(memberList);
+                directory.appendChild(deptDiv);
+            });
+        }
+
+        function toggleDept(index) {
+            const list = document.getElementById(`dept-list-${index}`);
+            const title = list.previousElementSibling;
+            list.classList.toggle('active');
+            title.classList.toggle('active');
+        }
+
+        function filterContacts() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase().replace(/-/g, '');
+            const departments = document.querySelectorAll('.department');
+
+            departments.forEach((dept) => {
+                let hasVisibleMember = false;
+                const members = dept.querySelectorAll('.member-item');
+                const deptTitleText = dept.querySelector('.dept-title').innerText.toLowerCase();
+
+                members.forEach((member) => {
+                    const memberText = member.innerText.toLowerCase().replace(/-/g, '');
+                    if (memberText.includes(searchText) || deptTitleText.includes(searchText)) {
+                        member.style.display = 'flex';
+                        hasVisibleMember = true;
+                    } else {
+                        member.style.display = 'none';
+                    }
+                });
+
+                const list = dept.querySelector('.member-list');
+                const title = dept.querySelector('.dept-title');
+                
+                if (searchText !== '' && hasVisibleMember) {
+                    dept.style.display = 'block';
+                    list.classList.add('active');
+                    title.classList.add('active');
+                } else if (searchText === '') {
+                    dept.style.display = 'block';
+                    list.classList.add('active'); 
+                    title.classList.add('active');
+                    members.forEach(m => m.style.display = 'flex');
+                } else {
+                    dept.style.display = 'none';
+                }
+            });
+        }
+
+        renderDirectory();
+    </script>
+</body>
+</html>
